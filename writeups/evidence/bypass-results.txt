@@ -1,0 +1,349 @@
+# Bypass scripts applied — frida 17.15.0 spawned in with the matching agent
+# Pixel 6a / Android 15 (API 35) / KernelSU; 2026-12-02T03:03:38Z
+
+################ id.nikko.rasplab.talsecfree  +  frida/scripts/01-talsec-java.js
+---------------- SPAWN (agent loaded before the first instruction), pid 16687 ----------------
+  [+] cut A: ThreatListener.onReceive is a sink
+  [+] cut B: 17 app callbacks neutered
+  [*] freeRASP is still running. It just has nowhere to report.
+  [+] swallowed a freeRASP broadcast: TALSEC_INFO
+---------------- app report ------------------
+guard[pid=16642] scanned target=16605
+=== app01 freeRASP | 0 HIT 17 PASS 0 ERR 1 INFO | 0,9ms
+INFO  talsec.sdk             freeRASP runtime :: Talsec.start called=true | pkg=id.nikko.rasplab.talsecfree | expected=id.nikko.rasplab.talsecfree | callbacks seen=0/17 | installer=null (adb install)
+PASS  talsec.root            onRootDetected :: not fired · su / magisk / ksu / dangerous props
+PASS  talsec.hook            onHookDetected :: not fired · frida, Xposed, substrate - the one this lab cares about
+PASS  talsec.debugger        onDebuggerDetected :: not fired · JDWP + native tracer
+PASS  talsec.emulator        onEmulatorDetected :: not fired · QEMU / goldfish / build fingerprints
+PASS  talsec.tamper          onTamperDetected :: not fired · package name + signing cert hash mismatch
+PASS  talsec.installSource   onUntrustedInstallationSourceDetected :: not fired · installer not Play or an allowed store
+PASS  talsec.deviceBinding   onDeviceBindingDetected :: not fired · app data moved to another device
+PASS  talsec.obfuscation     onObfuscationIssuesDetected :: not fired · release build shipped unobfuscated
+PASS  talsec.malware         onMalwareDetected :: not fired · blocklisted packages / suspicious permissions
+PASS  talsec.screenshot      onScreenshotDetected :: not fired · needs Talsec.blockScreenCapture
+PASS  talsec.screenRecording onScreenRecordingDetected :: not fired · media projection active
+PASS  talsec.multiInstance   onMultiInstanceDetected :: not fired · cloned app container
+PASS  talsec.noPasscode      onUnlockedDeviceDetected :: not fired · device has no screen lock
+PASS  talsec.noHwKeystore    onHardwareBackedKeystoreNotAvailableDetected :: not fired · no StrongBox / TEE keystore
+PASS  talsec.devMode         onDeveloperModeDetected :: not fired · developer options enabled
+PASS  talsec.adbEnabled      onADBEnabledDetected :: not fired · USB debugging enabled
+PASS  talsec.systemVpn       onSystemVPNDetected :: not fired · a VPN profile is active
+=== app01 freeRASP | 0 HIT 17 PASS 0 ERR 1 INFO | 0,2ms
+INFO  talsec.sdk             freeRASP runtime :: Talsec.start called=true | pkg=id.nikko.rasplab.talsecfree | expected=id.nikko.rasplab.talsecfree | callbacks seen=0/17 | installer=null (adb install)
+PASS  talsec.root            onRootDetected :: not fired · su / magisk / ksu / dangerous props
+PASS  talsec.hook            onHookDetected :: not fired · frida, Xposed, substrate - the one this lab cares about
+PASS  talsec.debugger        onDebuggerDetected :: not fired · JDWP + native tracer
+PASS  talsec.emulator        onEmulatorDetected :: not fired · QEMU / goldfish / build fingerprints
+PASS  talsec.tamper          onTamperDetected :: not fired · package name + signing cert hash mismatch
+PASS  talsec.installSource   onUntrustedInstallationSourceDetected :: not fired · installer not Play or an allowed store
+PASS  talsec.deviceBinding   onDeviceBindingDetected :: not fired · app data moved to another device
+PASS  talsec.obfuscation     onObfuscationIssuesDetected :: not fired · release build shipped unobfuscated
+PASS  talsec.malware         onMalwareDetected :: not fired · blocklisted packages / suspicious permissions
+PASS  talsec.screenshot      onScreenshotDetected :: not fired · needs Talsec.blockScreenCapture
+PASS  talsec.screenRecording onScreenRecordingDetected :: not fired · media projection active
+PASS  talsec.multiInstance   onMultiInstanceDetected :: not fired · cloned app container
+PASS  talsec.noPasscode      onUnlockedDeviceDetected :: not fired · device has no screen lock
+PASS  talsec.noHwKeystore    onHardwareBackedKeystoreNotAvailableDetected :: not fired · no StrongBox / TEE keystore
+PASS  talsec.devMode         onDeveloperModeDetected :: not fired · developer options enabled
+PASS  talsec.adbEnabled      onADBEnabledDetected :: not fired · USB debugging enabled
+PASS  talsec.systemVpn       onSystemVPNDetected :: not fired · a VPN profile is active
+guard[pid=16642] scanned target=16605
+=== app01 freeRASP | 0 HIT 17 PASS 0 ERR 1 INFO | 0,2ms
+INFO  talsec.sdk             freeRASP runtime :: Talsec.start called=true | pkg=id.nikko.rasplab.talsecfree | expected=id.nikko.rasplab.talsecfree | callbacks seen=0/17 | installer=null (adb install)
+PASS  talsec.root            onRootDetected :: not fired · su / magisk / ksu / dangerous props
+PASS  talsec.hook            onHookDetected :: not fired · frida, Xposed, substrate - the one this lab cares about
+PASS  talsec.debugger        onDebuggerDetected :: not fired · JDWP + native tracer
+PASS  talsec.emulator        onEmulatorDetected :: not fired · QEMU / goldfish / build fingerprints
+PASS  talsec.tamper          onTamperDetected :: not fired · package name + signing cert hash mismatch
+PASS  talsec.installSource   onUntrustedInstallationSourceDetected :: not fired · installer not Play or an allowed store
+PASS  talsec.deviceBinding   onDeviceBindingDetected :: not fired · app data moved to another device
+PASS  talsec.obfuscation     onObfuscationIssuesDetected :: not fired · release build shipped unobfuscated
+PASS  talsec.malware         onMalwareDetected :: not fired · blocklisted packages / suspicious permissions
+PASS  talsec.screenshot      onScreenshotDetected :: not fired · needs Talsec.blockScreenCapture
+PASS  talsec.screenRecording onScreenRecordingDetected :: not fired · media projection active
+PASS  talsec.multiInstance   onMultiInstanceDetected :: not fired · cloned app container
+PASS  talsec.noPasscode      onUnlockedDeviceDetected :: not fired · device has no screen lock
+PASS  talsec.noHwKeystore    onHardwareBackedKeystoreNotAvailableDetected :: not fired · no StrongBox / TEE keystore
+PASS  talsec.devMode         onDeveloperModeDetected :: not fired · developer options enabled
+PASS  talsec.adbEnabled      onADBEnabledDetected :: not fired · USB debugging enabled
+PASS  talsec.systemVpn       onSystemVPNDetected :: not fired · a VPN profile is active
+=== app01 freeRASP | 0 HIT 17 PASS 0 ERR 1 INFO | 0,1ms
+INFO  talsec.sdk             freeRASP runtime :: Talsec.start called=true | pkg=id.nikko.rasplab.talsecfree | expected=id.nikko.rasplab.talsecfree | callbacks seen=0/17 | installer=null (adb install)
+PASS  talsec.root            onRootDetected :: not fired · su / magisk / ksu / dangerous props
+PASS  talsec.hook            onHookDetected :: not fired · frida, Xposed, substrate - the one this lab cares about
+PASS  talsec.debugger        onDebuggerDetected :: not fired · JDWP + native tracer
+PASS  talsec.emulator        onEmulatorDetected :: not fired · QEMU / goldfish / build fingerprints
+PASS  talsec.tamper          onTamperDetected :: not fired · package name + signing cert hash mismatch
+PASS  talsec.installSource   onUntrustedInstallationSourceDetected :: not fired · installer not Play or an allowed store
+PASS  talsec.deviceBinding   onDeviceBindingDetected :: not fired · app data moved to another device
+PASS  talsec.obfuscation     onObfuscationIssuesDetected :: not fired · release build shipped unobfuscated
+PASS  talsec.malware         onMalwareDetected :: not fired · blocklisted packages / suspicious permissions
+PASS  talsec.screenshot      onScreenshotDetected :: not fired · needs Talsec.blockScreenCapture
+PASS  talsec.screenRecording onScreenRecordingDetected :: not fired · media projection active
+PASS  talsec.multiInstance   onMultiInstanceDetected :: not fired · cloned app container
+PASS  talsec.noPasscode      onUnlockedDeviceDetected :: not fired · device has no screen lock
+PASS  talsec.noHwKeystore    onHardwareBackedKeystoreNotAvailableDetected :: not fired · no StrongBox / TEE keystore
+PASS  talsec.devMode         onDeveloperModeDetected :: not fired · developer options enabled
+PASS  talsec.adbEnabled      onADBEnabledDetected :: not fired · USB debugging enabled
+PASS  talsec.systemVpn       onSystemVPNDetected :: not fired · a VPN profile is active
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+FLAG app01 :: RASPLAB{app01_java_gate_passed}
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+
+################ id.nikko.rasplab.javaguard  +  frida/scripts/03-javaguard.js
+---------------- SPAWN (agent loaded before the first instruction), pid 16843 ----------------
+  [+] RootBeer: 12 methods pinned to false
+  [+] renamed 3 frida threads
+  [*] JavaGuard is now reading a curated version of reality.
+  [*] Blunt alternative, if you only want the flag:
+  [*]   Java.use('id.nikko.rasplab.javaguard.MainActivity').revealFlag.implementation = () => 'RASPLAB{...}'  // does not survive app02/app10
+  [+] refusing Socket.connect to port 27042
+  [+] refusing Socket.connect to port 27043
+  [+] refusing Socket.connect to port 27044
+  [+] refusing Socket.connect to port 27045
+  [+] refusing Socket.connect to port 27042
+  [+] refusing Socket.connect to port 27043
+  [+] refusing Socket.connect to port 27044
+  [+] refusing Socket.connect to port 27045
+  [+] File.exists -> false for /data/local/tmp/frida-server
+  [+] File.exists -> false for /data/local/tmp/re.frida.server
+  [+] File.exists -> false for /data/local/tmp/frida-agent-64.so
+  [+] File.exists -> false for /data/local/tmp/frida-gadget.so
+  [+] File.exists -> false for /data/local/tmp/frida
+  [+] File.exists -> false for /data/local/tmp/firda
+  [+] File.exists -> false for /sdcard/frida-server
+  [+] refusing Socket.connect to port 27042
+  [+] refusing Socket.connect to port 27043
+  [+] refusing Socket.connect to port 27044
+  [+] refusing Socket.connect to port 27045
+  [+] refusing Socket.connect to port 27042
+  [+] refusing Socket.connect to port 27043
+  [+] refusing Socket.connect to port 27044
+  [+] refusing Socket.connect to port 27045
+  [+] File.exists -> false for /data/local/tmp/frida-server
+  [+] File.exists -> false for /data/local/tmp/re.frida.server
+  [+] File.exists -> false for /data/local/tmp/frida-agent-64.so
+  [+] File.exists -> false for /data/local/tmp/frida-gadget.so
+  [+] File.exists -> false for /data/local/tmp/frida
+  [+] File.exists -> false for /data/local/tmp/firda
+  [+] File.exists -> false for /sdcard/frida-server
+---------------- app report ------------------
+guard[pid=16642] scanned target=16605
+=== app03 JavaGuard | 0 HIT 15 PASS 0 ERR 0 INFO | 462,8ms
+PASS  rootbeer.full          RootBeer.isRooted() :: isRooted=false  (KernelSU hides from most of these)
+PASS  rootbeer.breakdown     RootBeer individual checks :: all 10 sub-checks clean
+PASS  java.port.direct       TCP connect 127.0.0.1:27042 :: 27042-27045 all refused
+PASS  java.port.dbus         frida D-Bus AUTH handshake :: no D-Bus responder on 27042-27045
+PASS  java.net.tcp           /proc/net/tcp listening-port sweep :: no listener in 27000-27100
+PASS  java.maps.token        /proc/self/maps token scan :: no frida token in maps
+PASS  java.maps.anon_exec    private anonymous executable mappings :: private anon/memfd exec regions=0  
+PASS  java.task.comm         /proc/self/task/*/comm scan :: 38 threads, no known frida comm
+PASS  java.task.count        thread-count growth since the previous scan :: first scan, threads=38 (press rescan after attaching to see the delta)
+PASS  java.thread.api        Thread.getAllStackTraces() names :: 20 ART threads clean
+PASS  java.tracerpid         /proc/self/status TracerPid :: TracerPid: 0
+PASS  java.debugger          android.os.Debug + JDWP :: connected=false waiting=false jdwpThread=false
+PASS  java.classes           instrumentation classes on classpath :: no Xposed/Substrate/Frida classes
+PASS  java.artifacts         frida artifacts on filesystem :: none of 7 known paths readable
+PASS  java.stack             own stack trace for injected frames :: depth=11, no injected frames
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+=== app03 JavaGuard | 0 HIT 15 PASS 0 ERR 0 INFO | 456,0ms
+PASS  rootbeer.full          RootBeer.isRooted() :: isRooted=false  (KernelSU hides from most of these)
+PASS  rootbeer.breakdown     RootBeer individual checks :: all 10 sub-checks clean
+PASS  java.port.direct       TCP connect 127.0.0.1:27042 :: 27042-27045 all refused
+PASS  java.port.dbus         frida D-Bus AUTH handshake :: no D-Bus responder on 27042-27045
+PASS  java.net.tcp           /proc/net/tcp listening-port sweep :: no listener in 27000-27100
+PASS  java.maps.token        /proc/self/maps token scan :: no frida token in maps
+PASS  java.maps.anon_exec    private anonymous executable mappings :: private anon/memfd exec regions=0  
+PASS  java.task.comm         /proc/self/task/*/comm scan :: 39 threads, no known frida comm
+PASS  java.task.count        thread-count growth since the previous scan :: first scan, threads=39 (press rescan after attaching to see the delta)
+PASS  java.thread.api        Thread.getAllStackTraces() names :: 21 ART threads clean
+PASS  java.tracerpid         /proc/self/status TracerPid :: TracerPid: 0
+PASS  java.debugger          android.os.Debug + JDWP :: connected=false waiting=false jdwpThread=false
+PASS  java.classes           instrumentation classes on classpath :: no Xposed/Substrate/Frida classes
+PASS  java.artifacts         frida artifacts on filesystem :: none of 7 known paths readable
+PASS  java.stack             own stack trace for injected frames :: depth=11, no injected frames
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+FLAG app03 :: RASPLAB{app03_java_gate_passed}
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+
+################ id.nikko.rasplab.threadscan  +  frida/scripts/06-threadscan.js
+---------------- SPAWN (agent loaded before the first instruction), pid 16913 ----------------
+  [*] threads before:
+        16913  plab.threadscan
+        16914  Signal Catcher
+        16915  perfetto_hprof_
+        16916  Jit thread pool
+        16917  HeapTaskDaemon
+        16918  ReferenceQueueD
+        16919  FinalizerDaemon
+        16920  FinalizerWatchd
+        16921  plab.threadscan
+        16922  gmain
+        16923  pool-frida
+        16924  gdbus
+        16925  Thread-2
+        16926  binder:16913_1
+        16927  binder:16913_2
+        16928  binder:16913_3
+        16929  Profile Saver
+        16930  RenderThread
+        16932  mali-mem-purge
+        16933  mali-utility-wo
+        16934  mali-utility-wo
+        16935  mali-utility-wo
+        16936  mali-utility-wo
+        16937  mali-utility-wo
+        16938  mali-utility-wo
+        16939  mali-utility-wo
+        16940  mali-utility-wo
+        16941  mali-cmar-backe
+        16942  pool-3-thread-1
+        16943  android.bg
+        16944  TracingMuxer
+        16946  hwuiTask0
+        16947  hwuiTask1
+        16949  SurfaceSyncGrou
+        16950  RenderThread
+        16951  binder:16913_3
+  [+] tid 16922: gmain -> mali-cmar-backe
+  [+] tid 16923: pool-frida -> mali-mem-purge
+  [+] tid 16924: gdbus -> mali-utility-wo
+  [+] renamed 3 of 36 threads
+  [*] threads after:
+        16913  plab.threadscan
+        16914  Signal Catcher
+        16915  perfetto_hprof_
+        16916  Jit thread pool
+        16917  HeapTaskDaemon
+        16918  ReferenceQueueD
+        16919  FinalizerDaemon
+        16920  FinalizerWatchd
+        16921  plab.threadscan
+        16922  mali-cmar-backe
+        16923  mali-mem-purge
+        16924  mali-utility-wo
+        16925  Thread-2
+        16926  binder:16913_1
+        16927  binder:16913_2
+        16928  binder:16913_3
+        16929  Profile Saver
+        16930  RenderThread
+        16932  mali-mem-purge
+        16933  mali-utility-wo
+        16934  mali-utility-wo
+        16935  mali-utility-wo
+        16936  mali-utility-wo
+        16937  mali-utility-wo
+        16938  mali-utility-wo
+        16939  mali-utility-wo
+        16940  mali-utility-wo
+        16941  mali-cmar-backe
+        16942  pool-3-thread-1
+        16943  android.bg
+        16944  TracingMuxer
+        16946  hwuiTask0
+        16947  hwuiTask1
+        16949  SurfaceSyncGrou
+        16950  RenderThread
+        16951  binder:16913_3
+---------------- app report ------------------
+guard[pid=16642] scanned target=16605
+=== app06 ThreadScan | 2 HIT 1 PASS 0 ERR 1 INFO | 63,3ms
+INFO  svc.task.baseline      .init_array baseline :: captured 0ms ago, before any Activity existed | threads then=30 | proc='id.nikko.rasplab.threadscan'
+HIT   svc.task.comm          known instrumentation thread names :: tid 16922 comm='gmain' [upstream frida]
+PASS  svc.task.growth        thread count vs .init_array baseline :: baseline=30 now=30 new=0 off-allowlist=0
+HIT   svc.task.allow         every thread name against the Android allowlist :: 'gmain' 'pool-frida' 'gdbus' | off-allowlist=3/35
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+=== app06 ThreadScan | 0 HIT 3 PASS 0 ERR 1 INFO | 0,7ms
+INFO  svc.task.baseline      .init_array baseline :: captured 2115ms ago, before any Activity existed | threads then=30 | proc='id.nikko.rasplab.threadscan'
+PASS  svc.task.comm          known instrumentation thread names :: threads=37, 20 known names checked, none present
+PASS  svc.task.growth        thread count vs .init_array baseline :: baseline=30 now=37 new=7 off-allowlist=0
+PASS  svc.task.allow         every thread name against the Android allowlist :: | off-allowlist=0/37
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+FLAG app06 :: RASPLAB{app06_every_thread_has_a_boring_name}
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+
+################ id.nikko.rasplab.svcguard  +  frida/scripts/07-svcguard.js
+---------------- SPAWN (agent loaded before the first instruction), pid 16973 ----------------
+  [+] hooked libc openat at 0x76926ee610 (the "classic" bypass)
+  [+] libc openat("/data/local/tmp/frida-server") -> ENOENT
+  [*] libc openat lied 1 time(s).
+  [-] Now look at the app: svc.diverge.exist is HIT.
+  [*] The detector did this:
+  [*]     int a = openat_via_libc("/data/local/tmp/frida-server");  // -> ENOENT, our lie
+  [*]     int b = openat_via_svc  ("/data/local/tmp/frida-server");  // -> fd, the truth
+  [*]     if ((a >= 0) != (b >= 0)) -> somebody is hooking libc
+  [*] 
+  [*] What actually works against a svc-based detector:
+  [*]   1. DO NOT HOOK LIBC. Leave it alone and the divergence probe passes.
+  [*]      SvcGuard only detects hooking; it has no frida signature at all.
+  [*]      Delete the frida-server binary from /data/local/tmp and the canary
+  [*]      agrees both ways.
+  [*]   2. Rewrite the detector's instruction stream with Stalker, so the
+  [*]      svc never reaches the kernel. Expensive, and app 09's timing
+  [*]      probe notices the 20x slowdown.
+  [*]   3. Patch the svc sites in the target .so. app 07 checks its own
+  [*]      opcode (svc.self.opcode) and app 08/11 diff the whole segment.
+  [*]   4. Go under the syscall: a KernelSU module, or seccomp-notify.
+  [*]      Nothing in userspace can tell, which is why svc.seccomp is
+  [*]      reported as INFO rather than a verdict.
+  [+] libc openat("/data/local/tmp/frida-server") -> ENOENT
+---------------- app report ------------------
+=== app07 SvcGuard | 0 HIT 5 PASS 0 ERR 2 INFO | 13,4ms
+INFO  svc.libc.map           libc module + manually resolved symbols :: /apex/com.android.runtime/lib64/bionic/libc.so @0x7692682000 | open=0x76926ee350 read=0x769274ad80 connect=0x76926e01e0 (resolved from .dynamic, never dlsym)
+PASS  svc.self.opcode        our own svc #0 instruction is intact :: fn=0x73d9d47fe0 svc_count=1 first_at_word=7 i0=0xaa1f03e0
+PASS  svc.diverge.exist      libc open() vs svc openat() on canary paths :: 4 canary paths agree between libc and the kernel
+PASS  svc.diverge.maps       libc read() vs svc read() of /proc/self/maps :: svc: 2253/2258 lines tok=1 | libc: 2256 lines tok=1 | noise=5 delta=2
+PASS  svc.hook.prologue      libc prologues: memory vs on-disk ELF :: checked=6 patched=0 trampoline-shaped=0
+PASS  svc.timing.ratio       libc getpid() vs raw svc getpid() cost ratio :: svc=138ns/call libc=2ns/call
+INFO  svc.seccomp            seccomp mode (kernel-side svc interception) :: Seccomp=2 filters=1 (zygote installs 2/1; a notify filter added later can forge svc results)
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+=== app07 SvcGuard | 2 HIT 3 PASS 0 ERR 2 INFO | 15,0ms
+INFO  svc.libc.map           libc module + manually resolved symbols :: /apex/com.android.runtime/lib64/bionic/libc.so @0x7692682000 | open=0x76926ee350 read=0x769274ad80 connect=0x76926e01e0 (resolved from .dynamic, never dlsym)
+PASS  svc.self.opcode        our own svc #0 instruction is intact :: fn=0x73d9d47fe0 svc_count=1 first_at_word=7 i0=0xaa1f03e0
+HIT   svc.diverge.exist      libc open() vs svc openat() on canary paths :: DIVERGENCE on /data/local/tmp/frida-server: svc=open libc=ENOENT
+PASS  svc.diverge.maps       libc read() vs svc read() of /proc/self/maps :: svc: 2385/2393 lines tok=1 | libc: 2385 lines tok=1 | noise=8 delta=8
+HIT   svc.hook.prologue      libc prologues: memory vs on-disk ELF :: checked=6 patched=1 trampoline-shaped=1 first=openat t1
+PASS  svc.timing.ratio       libc getpid() vs raw svc getpid() cost ratio :: svc=138ns/call libc=2ns/call
+INFO  svc.seccomp            seccomp mode (kernel-side svc interception) :: Seccomp=2 filters=1 (zygote installs 2/1; a notify filter added later can forge svc results)
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+FLAG app07 :: LOCKED · gate=0x0000000000000005 · key derivation produced the wrong plaintext
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+guard[pid=16642] scanned target=16605
+

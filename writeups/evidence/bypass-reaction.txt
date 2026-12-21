@@ -1,0 +1,20 @@
+# Bypass results for the reaction apps (12-14)
+# Pixel 6a / Android 15 (API 35) / KernelSU; frida-server running on 27042
+# 2026-12-02T04:18:36Z
+
+################ app13 deadman — frida attached, NO script (baseline)
+---------------- SPAWN (agent loaded before the first instruction), pid 22850 ----------------
+REACTION vector=kill(main, SIGKILL) from :reaper trigger=gate!=0 target_pid=22850 | forensics: SIGKILL from another pid - uncatchable, unblockable, no handler, nothing in :main to hook
+reaper :: BAD BEAT misses=4/4 (nonce fresh, mac wrong -> gate != 0) echoed=0x94d34c937a2e9ca9 -> SIGKILL SENT | nonce=0x16a37c900514ed82
+verdict: killed by :reaper (trigger=gate!=0)
+
+################ app13 deadman — WITH 13-deadman.js (forged heartbeat)
+  [+] replaced 0x73d9d6715c - the app no longer writes its own beat
+  [+] forged 26 heartbeats claiming gate=0 - the reaper is satisfied
+  [+] forged 52 heartbeats claiming gate=0 - the reaper is satisfied
+  [+] forged 79 heartbeats claiming gate=0 - the reaper is satisfied
+  [+] forged 105 heartbeats claiming gate=0 - the reaper is satisfied
+alive after 18s: [22973]
+reaper :: beat ok (gate=0 proven) misses=0 | nonce=0x79d5a3df011de04c
+reaper :: beat ok (gate=0 proven) misses=0 | nonce=0xbd300921a98603c3
+verdict: survives — the reaper is satisfied by a forged proof

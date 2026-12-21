@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Generate lab/native-core/rl_tokens.h.
+
+Every detection string in the native modules is stored XOR'd with a
+position-dependent key, so `strings libXX.so | grep -i frida` comes back empty.
+That is not security, it is triage cost: it forces an analyst to run the
+binary or read the disassembly instead of grepping it.
+"""
+import os, sys
+
+KEY = 0x5A
+
+TOKENS = {
+    # --- generic frida indicators ------------------------------------------
+    'frida':            'frida',
+    'gum':              'gum',
+    'gadget':           'gadget',
+    'linjector':        'linjector',
+    'refrida':          're.frida',
+    'refrida_server':   're.frida.server',
+    'frida_rpc':        'frida:rpc',
+    'libfrida':         'LIBFRIDA',
+    'frida_agent_main': 'frida_agent_main',
+    'gum_script':       'GumScript',
+    'frida_script_eng': 'FridaScriptEngine',
+    'gumjs':            'gum-js-loop',
+    'gmain':            'gmain',
+    'gdbus':            'gdbus',
+    'pool_frida':       'pool-frida',
+    'frida_main_loop':  'frida-main-loop',
+    'pool_spawner':     'pool-spawner',
+    'gum_modify':       'gum-modify-thread-worker',
+    'frida_eternal':    'frida-eternal-agent',
+    'frida_agent':      'frida-agent',
+    'frida_gadget':     'frida-gadget',
+    'frida_helper':     'frida-helper',
+    'frida_server':     'frida-server',
+    'zymbiote':         'zymbiote',
+
+    # --- firda (github.com/nikkoenggaliano/firda) 17.30.0 rename map -------
+    # Renaming the *thread names* kills every comm-based detector. These are
+    # the replacements, so the lab can show name-matching is a losing game.
+    'f_hwui_worker':    'hwui-worker',
+    'f_jit_thread_pool':'jit-thread-pool',
+    'f_gpool':          'gpool',
+    'f_gwork':          'gwork',
+    'f_pool_worker2':   'pool-worker2',
+    'f_grallochal6':    'grallochal6-',
+    'f_eglgl':          'eglgl-',
+    'f_hwinputsysio':   'hwinputsysio',
+    'f_iohwio_helper':  'iohwio-helper',
+    'f_rendermedia':    'rendermediaui8-',
+    'f_thermal6':       'thermal6-',
+    'f_sched_helper':   'sched-android-helper',
+    'f_jit_compiler':   'jit-compiler-thread',
+    'f_media_codec':    'media-codec-input-worker',
+    'f_re_system':      're.system.cache',
+    'f_re_android_jitc':'re.android.jitc',
+    'f_jit_worker1':    'jit-worker1',
+
+    # --- other instrumentation ---------------------------------------------
+    'xposed':           'XposedBridge',
+    'lsposed':          'lsposed',
+    'substrate':        'substrate',
+    'zygisk':           'zygisk',
+    'riru':             'riru',
+    'shadowhook':       'shadowhook',
+    'dobby':            'dobby',
+
+    # --- paths --------------------------------------------------------------
+    'p_tmp':            '/data/local/tmp',
+    'p_frida_server':   '/data/local/tmp/frida-server',
+    'p_re_frida':       '/data/local/tmp/re.frida.server',
+    'p_maps':           '/proc/self/maps',
+    'p_status':         '/proc/self/status',
+    'p_task':           '/proc/self/task',
+    'p_cmdline':        '/proc/self/cmdline',
+    'p_net_tcp':        '/proc/net/tcp',
+    'p_net_unix':       '/proc/net/unix',
+    'p_libc':           '/apex/com.android.runtime/lib64/bionic/libc.so',
+    'p_libc_short':     'libc.so',
+    'p_libart':         'libart.so',
+    'p_linker':         'linker64',
+    'p_memfd':          '/memfd:',
+    'p_memfd_jit':      'memfd:jit',
+    'p_deleted':        '(deleted)',
+    'p_anon':           '[anon:',
+    'p_dev':            '/dev/',
+    'p_apk':            'base.apk',
+
+    # --- libc symbols we integrity-check ------------------------------------
+    's_open':           'open',
+    's_openat':         'openat',
+    's_read':           'read',
+    's_connect':        'connect',
+    's_strstr':         'strstr',
+    's_dlopen':         'dlopen',
+    's_pthread_create': 'pthread_create',
+    's_fopen':          'fopen',
+    's_socket':         'socket',
+    's_ptrace':         'ptrace',
+    's_getpid':         'getpid',
+    's_kill':           'kill',
+    's_abort':          'abort',
+    's_prop_get':       '__system_property_get',
+    's_prop_find':      '__system_property_find',
+    's_prop_readcb':    '__system_property_read_callback',
+    'p_prop_usb':       '/dev/__properties__/u:object_r:usb_control_prop:s0',
+    'p_prop_initsvc':   '/dev/__properties__/u:object_r:init_service_status_prop:s0',
+    'k_adbd':           'init.svc.adbd',
+    'k_usbconf':        'sys.usb.config',
+    'k_usbpersist':     'persist.sys.usb.config',
+    'v_running':        'running',
+    'v_adb':            'adb',
+    's_raise':          'raise',
+}
+
+def enc(s: str) -> bytes:
+    return bytes((ord(c) ^ ((KEY + i) & 0xFF)) & 0xFF for i, c in enumerate(s))
+
+def main():
+    out = sys.argv[1] if len(sys.argv) > 1 else 'lab/native-core/rl_tokens.h'
+    lines = []
+    lines.append('// GENERATED by tools/mktokens.py - do not edit by hand.')
+    lines.append('// XOR-obfuscated detection strings; decode with RL_T().')
+    lines.append('#ifndef RL_TOKENS_H')
+    lines.append('#define RL_TOKENS_H')
+    lines.append('#include <stdint.h>')
+    lines.append('#include "rl_str.h"')
+    lines.append('')
+    lines.append('// RL_T(frida, buf) -> `char buf[6]` holding "frida", wiped by RL_TZ(buf).')
+    lines.append('#define RL_T(name, var) char var[RLT_##name##_LEN + 1]; rl_deobf(RLT_##name, RLT_##name##_LEN, var)')
+    lines.append('#define RL_TZ(var) rl_memset(var, 0, sizeof(var))')
+    lines.append('')
+    maxlen = 0
+    for name, text in TOKENS.items():
+        data = enc(text)
+        maxlen = max(maxlen, len(text))
+        body = ','.join('0x%02x' % b for b in data)
+        lines.append('static const uint8_t RLT_%s[] = {%s};' % (name, body))
+        lines.append('#define RLT_%s_LEN %d' % (name, len(text)))
+    lines.append('')
+    lines.append('#define RL_TOKEN_MAXLEN %d' % maxlen)
+    lines.append('')
+    lines.append('#endif // RL_TOKENS_H')
+    with open(out, 'w') as f:
+        f.write('\n'.join(lines) + '\n')
+    print('wrote %s (%d tokens, max len %d)' % (out, len(TOKENS), maxlen))
+
+main()

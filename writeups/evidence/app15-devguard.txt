@@ -1,0 +1,49 @@
+# App 15 DevGuard — tiga lapis, dan biaya membohongi tiap lapis
+# Pixel 6a / Android 15 (API 35) / KernelSU; USB adb AKTIF selama seluruh pengukuran
+# 2026-12-06T05:06:22Z
+
+## Fakta dasar (diukur dari dalam untrusted_app)
+  settings get global adb_enabled                      -> 1
+  settings get global development_settings_enabled     -> 1
+  getprop adb_enabled                                  -> ""        (bukan property)
+  openat("/data/system/users/0/settings_global.xml")   -> EPERM     (0600 system:system)
+  Settings.Global.getInt x200                          -> 1178 ns/baca
+      (binder round-trip ~50_000 ns, jadi ini lookup cache in-process, bukan IPC)
+  openat/binder saat 50x baca                          -> 0 / 0
+      cache-nya android.util.ArrayMap di heap app sendiri
+
+  __system_property_get("init.svc.adbd")               -> "running"
+  __system_property_get("sys.usb.config")              -> "adb"
+  __system_property_get("ro.debuggable")               -> len=0     (SELinux tolak)
+  __system_property_get("ro.secure")                   -> len=0     (SELinux tolak)
+  openat("/dev/__properties__")                        -> EPERM     (listing)
+  openat("/dev/__properties__/u:object_r:usb_control_prop:s0") -> OK (file konteks)
+
+## Baseline tanpa bypass
+  4 HIT / 6 PASS — L1, L2, L3 semuanya melihat adb aktif, dev.diverge PASS (konsisten)
+  FLAG :: LOCKED gate=0x0f
+
+## Stage 2 — bohong di L1 + kedua entry point L2
+  PASS  dev.java.settings  adb_enabled=0 development_settings_enabled=0
+  PASS  dev.prop.libc      init.svc.adbd=[stopped] sys.usb.config=[mtp]
+  HIT   dev.prop.raw       sys.usb.config=[adb]      <- L3 baca area property sendiri
+  HIT   dev.diverge        L1=0 L2=0 L2b=0 L3=1      <- lapisannya tidak sepakat
+
+## Stage 3 — tambah patch token di .rodata
+  PASS  dev.java.settings / dev.prop.libc / dev.prop.raw / dev.diverge  (semua konsisten)
+  HIT   dev.prop.integrity  checked=3 patched=3 trampoline-shaped=3
+  HIT   int.self.seg        compared=34976B differing=16
+  HIT   dbg.guard           guard was killed, the tracer slot is FREE
+  INFO  dev.java.cost       148091 ns/baca  (naik 125x dari 1178 ns — overhead hook)
+  INFO  dbg.timing          ratio=2.6x
+  FLAG :: LOCKED gate=0xa0   (bit 5 = property dihook, bit 7 = .rodata dipatch)
+
+## Temuan sampingan: obfuscation token gagal diam-diam
+  clang -Os melipat rl_deobf() saat kompilasi untuk token PENDEK, jadi di
+  libdevguard.so:
+      plaintext "adb"      ADA di offset 0x708
+      plaintext "running"  ADA di offset 0x768
+      bentuk ter-XOR-nya   tidak ada sama sekali
+  Token panjang selamat:
+      "sys.usb.config" / "init.svc.adbd"  tidak ada sebagai plaintext
+  Artinya `strings | grep adb` tetap berhasil untuk token pendek.

@@ -1,0 +1,29 @@
+# build output
+lab/*/build/
+lab/*/.cxx/
+lab/build/
+lab/.gradle/
+lab/local.properties
+lab/hidden-dex/build/
+dist/
+
+# generated payloads (rebuilt by preBuild; see tools/build-hidden-dex.sh)
+lab/app10-dexcrypt/src/main/assets/payload.bin
+lab/app11-fortress/src/main/assets/payload.bin
+lab/app17-packer/src/main/assets/payload.bin
+
+# frida tooling
+frida/node_modules/
+frida/scripts/
+frida/package-lock.json
+
+# the lab signing key is intentionally committed so cert-hash checks are
+# reproducible; it protects nothing and must never be reused
+!lab/keystore/rasplab.jks
+
+.DS_Store
+
+# never publish: engagement notes with real client, vendor and package names,
+# and my own working task file
+NOT_YET_COVER.md
+REQUESTS

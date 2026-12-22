@@ -1,0 +1,257 @@
+# Clean baseline — no frida-server running, nothing attached
+# Pixel 6a / Android 15 (API 35) / KernelSU; frida absent; 2026-12-02T02:57:18Z
+
+################ app01-talsec-free (id.nikko.rasplab.talsecfree)
+=== app01 freeRASP | 0 HIT 17 PASS 0 ERR 1 INFO | 0,3ms
+INFO  talsec.sdk             freeRASP runtime :: Talsec.start called=true | pkg=id.nikko.rasplab.talsecfree | expected=id.nikko.rasplab.talsecfree | callbacks seen=0/17 | installer=null (adb install)
+PASS  talsec.root            onRootDetected :: not fired · su / magisk / ksu / dangerous props
+PASS  talsec.hook            onHookDetected :: not fired · frida, Xposed, substrate - the one this lab cares about
+PASS  talsec.debugger        onDebuggerDetected :: not fired · JDWP + native tracer
+PASS  talsec.emulator        onEmulatorDetected :: not fired · QEMU / goldfish / build fingerprints
+PASS  talsec.tamper          onTamperDetected :: not fired · package name + signing cert hash mismatch
+PASS  talsec.installSource   onUntrustedInstallationSourceDetected :: not fired · installer not Play or an allowed store
+PASS  talsec.deviceBinding   onDeviceBindingDetected :: not fired · app data moved to another device
+PASS  talsec.obfuscation     onObfuscationIssuesDetected :: not fired · release build shipped unobfuscated
+PASS  talsec.malware         onMalwareDetected :: not fired · blocklisted packages / suspicious permissions
+PASS  talsec.screenshot      onScreenshotDetected :: not fired · needs Talsec.blockScreenCapture
+PASS  talsec.screenRecording onScreenRecordingDetected :: not fired · media projection active
+PASS  talsec.multiInstance   onMultiInstanceDetected :: not fired · cloned app container
+PASS  talsec.noPasscode      onUnlockedDeviceDetected :: not fired · device has no screen lock
+PASS  talsec.noHwKeystore    onHardwareBackedKeystoreNotAvailableDetected :: not fired · no StrongBox / TEE keystore
+PASS  talsec.devMode         onDeveloperModeDetected :: not fired · developer options enabled
+PASS  talsec.adbEnabled      onADBEnabledDetected :: not fired · USB debugging enabled
+PASS  talsec.systemVpn       onSystemVPNDetected :: not fired · a VPN profile is active
+=== app01 freeRASP | 0 HIT 17 PASS 0 ERR 1 INFO | 0,1ms
+INFO  talsec.sdk             freeRASP runtime :: Talsec.start called=true | pkg=id.nikko.rasplab.talsecfree | expected=id.nikko.rasplab.talsecfree | callbacks seen=0/17 | installer=null (adb install)
+PASS  talsec.root            onRootDetected :: not fired · su / magisk / ksu / dangerous props
+PASS  talsec.hook            onHookDetected :: not fired · frida, Xposed, substrate - the one this lab cares about
+PASS  talsec.debugger        onDebuggerDetected :: not fired · JDWP + native tracer
+PASS  talsec.emulator        onEmulatorDetected :: not fired · QEMU / goldfish / build fingerprints
+PASS  talsec.tamper          onTamperDetected :: not fired · package name + signing cert hash mismatch
+PASS  talsec.installSource   onUntrustedInstallationSourceDetected :: not fired · installer not Play or an allowed store
+PASS  talsec.deviceBinding   onDeviceBindingDetected :: not fired · app data moved to another device
+PASS  talsec.obfuscation     onObfuscationIssuesDetected :: not fired · release build shipped unobfuscated
+PASS  talsec.malware         onMalwareDetected :: not fired · blocklisted packages / suspicious permissions
+PASS  talsec.screenshot      onScreenshotDetected :: not fired · needs Talsec.blockScreenCapture
+PASS  talsec.screenRecording onScreenRecordingDetected :: not fired · media projection active
+PASS  talsec.multiInstance   onMultiInstanceDetected :: not fired · cloned app container
+PASS  talsec.noPasscode      onUnlockedDeviceDetected :: not fired · device has no screen lock
+PASS  talsec.noHwKeystore    onHardwareBackedKeystoreNotAvailableDetected :: not fired · no StrongBox / TEE keystore
+PASS  talsec.devMode         onDeveloperModeDetected :: not fired · developer options enabled
+PASS  talsec.adbEnabled      onADBEnabledDetected :: not fired · USB debugging enabled
+PASS  talsec.systemVpn       onSystemVPNDetected :: not fired · a VPN profile is active
+FLAG app01 :: RASPLAB{app01_java_gate_passed}
+################ app02-talsec-hardened (id.nikko.rasplab.talsecplus)
+=== app02 freeRASP + Guard | 0 HIT 8 PASS 0 ERR 0 INFO | 12,3ms
+PASS  talsec.sdk             freeRASP verdict (push API) :: instrumentation callbacks fired=0 of {hook, debugger, root, tamper} | all callbacks seen=0 | SDK needs ~3s after start before its first verdict
+PASS  guard.sdk.mapped       freeRASP native libraries are mapped :: libsecurity.so@0x73420d4000 (1060KiB) libclib.so@0x733cca9000 (5016KiB) 
+PASS  guard.sdk.integrity    libsecurity.so exports vs the copy in the APK :: exports checked=1458 patched=0 trampoline-shaped=0
+PASS  guard.listener         ThreatListener still registered :: registered
+PASS  svc.maps.anonexec      private anonymous executable mappings :: count=0 bytes=0 (clean baseline=0)
+PASS  svc.task.allow         every thread name against the Android allowlist :: | off-allowlist=0/39
+PASS  svc.port.fp            frida-17 HTTP/WebSocket fingerprint on default ports :: 27042-27045 answer nothing HTTP-shaped
+PASS  guard.consistency      guard verdict vs freeRASP verdict :: freeRASP callbacks fired=0 | guard evidence=0x0000 - both agree the process is clean
+=== app02 freeRASP + Guard | 0 HIT 8 PASS 0 ERR 0 INFO | 9,7ms
+PASS  talsec.sdk             freeRASP verdict (push API) :: instrumentation callbacks fired=0 of {hook, debugger, root, tamper} | all callbacks seen=0 | SDK needs ~3s after start before its first verdict
+PASS  guard.sdk.mapped       freeRASP native libraries are mapped :: libsecurity.so@0x73420d4000 (1060KiB) libclib.so@0x733cca9000 (5016KiB) 
+PASS  guard.sdk.integrity    libsecurity.so exports vs the copy in the APK :: exports checked=1458 patched=0 trampoline-shaped=0
+PASS  guard.listener         ThreatListener still registered :: registered
+PASS  svc.maps.anonexec      private anonymous executable mappings :: count=0 bytes=0 (clean baseline=0)
+PASS  svc.task.allow         every thread name against the Android allowlist :: | off-allowlist=0/37
+PASS  svc.port.fp            frida-17 HTTP/WebSocket fingerprint on default ports :: 27042-27045 answer nothing HTTP-shaped
+PASS  guard.consistency      guard verdict vs freeRASP verdict :: freeRASP callbacks fired=0 | guard evidence=0x0000 - both agree the process is clean
+FLAG app02 :: RASPLAB{app02_the_guard_and_the_sdk_agree}
+################ app03-javaguard (id.nikko.rasplab.javaguard)
+=== app03 JavaGuard | 1 HIT 14 PASS 0 ERR 0 INFO | 178,7ms
+PASS  rootbeer.full          RootBeer.isRooted() :: isRooted=false  (KernelSU hides from most of these)
+PASS  rootbeer.breakdown     RootBeer individual checks :: all 10 sub-checks clean
+PASS  java.port.direct       TCP connect 127.0.0.1:27042 :: 27042-27045 all refused
+PASS  java.port.dbus         frida D-Bus AUTH handshake :: no D-Bus responder on 27042-27045
+PASS  java.net.tcp           /proc/net/tcp listening-port sweep :: no listener in 27000-27100
+PASS  java.maps.token        /proc/self/maps token scan :: no frida token in maps
+PASS  java.maps.anon_exec    private anonymous executable mappings :: private anon/memfd exec regions=0  
+PASS  java.task.comm         /proc/self/task/*/comm scan :: 36 threads, no known frida comm
+PASS  java.task.count        thread-count growth since the previous scan :: first scan, threads=36 (press rescan after attaching to see the delta)
+PASS  java.thread.api        Thread.getAllStackTraces() names :: 22 ART threads clean
+PASS  java.tracerpid         /proc/self/status TracerPid :: TracerPid: 0
+PASS  java.debugger          android.os.Debug + JDWP :: connected=false waiting=false jdwpThread=false
+PASS  java.classes           instrumentation classes on classpath :: no Xposed/Substrate/Frida classes
+HIT   java.artifacts         frida artifacts on filesystem :: /data/local/tmp/frida-server
+PASS  java.stack             own stack trace for injected frames :: depth=11, no injected frames
+FLAG app03 :: LOCKED · 1 detector(s) firing → java.artifacts
+################ app04-portprobe (id.nikko.rasplab.portprobe)
+=== app04 PortProbe | 0 HIT 5 PASS 0 ERR 1 INFO | 2128,3ms
+PASS  svc.port.default       connect() 27042-27045 via svc :: open=[] (all refused)
+PASS  svc.port.dbus          legacy D-Bus SASL handshake (frida <= 16) :: no SASL responder on 27042-27045 (expected: frida 17 dropped raw D-Bus)
+PASS  svc.port.fp            frida-17 HTTP/WebSocket fingerprint on default ports :: 27042-27045 answer nothing HTTP-shaped
+PASS  svc.net.listen         /proc/net/tcp listener enumeration :: visible listeners=0 in-range=[] - Android per-UID filters this file; a root daemon never appears
+PASS  svc.port.sweep         full loopback sweep + protocol fingerprint :: swept 64512 ports, open=2, none speak the frida protocol
+INFO  svc.net.unix           /proc/net/unix abstract-socket names :: /proc/net/unix not readable by an app uid on this Android build - the abstract-socket technique needs a privileged helper
+FLAG app04 :: RASPLAB{app04_dbus_sweep_went_quiet}
+################ app05-mapscan (id.nikko.rasplab.mapscan)
+=== app05 MapScan | 0 HIT 5 PASS 0 ERR 0 INFO | 1391,2ms
+PASS  svc.maps.token         frida/gadget tokens in maps pathnames :: regions=2116, no token in any pathname
+PASS  svc.maps.anonexec      private anonymous executable mappings :: count=0 bytes=0 (clean baseline=0)
+PASS  svc.maps.memfd         executable memfd / deleted-file mappings :: count=0
+PASS  svc.maps.anonelf       ELF header inside anonymous memory :: scanned 360 anon/memfd regions, no ELF header
+PASS  svc.mem.sig            in-memory signature scan of unbacked regions :: scanned 333961KiB over 114 anon regions (self-skipped 2), 5 signatures, clean
+FLAG app05 :: RASPLAB{app05_no_agent_in_my_address_space}
+################ app06-threadscan (id.nikko.rasplab.threadscan)
+=== app06 ThreadScan | 0 HIT 3 PASS 0 ERR 1 INFO | 2,4ms
+INFO  svc.task.baseline      .init_array baseline :: captured 0ms ago, before any Activity existed | threads then=24 | proc='id.nikko.rasplab.threadscan'
+PASS  svc.task.comm          known instrumentation thread names :: threads=25, 20 known names checked, none present
+PASS  svc.task.growth        thread count vs .init_array baseline :: baseline=24 now=25 new=1 off-allowlist=0
+PASS  svc.task.allow         every thread name against the Android allowlist :: | off-allowlist=0/25
+FLAG app06 :: RASPLAB{app06_every_thread_has_a_boring_name}
+################ app07-svcguard (id.nikko.rasplab.svcguard)
+=== app07 SvcGuard | 0 HIT 5 PASS 0 ERR 2 INFO | 14,6ms
+INFO  svc.libc.map           libc module + manually resolved symbols :: /apex/com.android.runtime/lib64/bionic/libc.so @0x7692682000 | open=0x76926ee350 read=0x769274ad80 connect=0x76926e01e0 (resolved from .dynamic, never dlsym)
+PASS  svc.self.opcode        our own svc #0 instruction is intact :: fn=0x73d9d59fe0 svc_count=1 first_at_word=7 i0=0xaa1f03e0
+PASS  svc.diverge.exist      libc open() vs svc openat() on canary paths :: 4 canary paths agree between libc and the kernel
+PASS  svc.diverge.maps       libc read() vs svc read() of /proc/self/maps :: svc: 2127/2153 lines tok=0 | libc: 2129 lines tok=0 | noise=26 delta=24
+PASS  svc.hook.prologue      libc prologues: memory vs on-disk ELF :: checked=6 patched=0 trampoline-shaped=0
+PASS  svc.timing.ratio       libc getpid() vs raw svc getpid() cost ratio :: svc=228ns/call libc=2ns/call
+INFO  svc.seccomp            seccomp mode (kernel-side svc interception) :: Seccomp=2 filters=1 (zygote installs 2/1; a notify filter added later can forge svc results)
+FLAG app07 :: RASPLAB{app07_libc_and_kernel_told_the_same_story}
+################ app08-integrity (id.nikko.rasplab.integrity)
+=== app08 Integrity | 0 HIT 5 PASS 0 ERR 1 INFO | 25,7ms
+INFO  int.self.hash          SHA-256 of own executable segment :: base=0x73d9d4e000 bytes=24464 sha256=1491452c64d4bff989f59484...
+PASS  int.self.seg           own .text segment: memory vs on-disk, byte for byte :: compared=24464B differing=0 (PIC text has no relocations; a clean process diffs to zero)
+PASS  int.self.text          own library: exports vs on-disk ELF :: exports checked=2 patched=0 trampoline-shaped=0
+PASS  int.self.got           own GOT slots point into file-backed code :: got slots=5 unbacked=0
+PASS  int.libc.text          libc.so: every export vs on-disk ELF :: exports checked=1379 patched=0 trampoline-shaped=0
+PASS  int.libart.text        libart.so: 6000 exports vs on-disk ELF :: exports checked=1440 patched=0 trampoline-shaped=0
+FLAG app08 :: RASPLAB{app08_not_one_prologue_was_touched}
+################ app09-antidbg (id.nikko.rasplab.antidbg)
+=== app09 AntiDbg | 0 HIT 5 PASS 0 ERR 3 INFO | 72,5ms
+INFO  dbg.arm                ptrace guard arming :: forked guard, pid=15543 (PTRACE_SEIZE: attaches without stopping us)
+PASS  dbg.guard              self-trace guard holds the tracer slot :: guard pid=15543 TracerPid=15543 (ptrace attach by anyone else returns EPERM)
+PASS  dbg.tracerpid          /proc/self/status TracerPid (via svc) :: TracerPid: 15543 - this is our own guard child, the slot is ours
+INFO  dbg.dumpable           PR_GET_DUMPABLE :: dumpable=0 (ptrace denied below root)
+INFO  dbg.state              process state / parent / threads :: state=S ppid=843 threads=30
+PASS  dbg.fdscan             /proc/self/fd link targets :: fds=132, no instrumentation artefact
+PASS  dbg.procscan           scan visible /proc for instrumentation daemons :: visible pids=2 (hidepid hides root daemons from an app uid)
+PASS  dbg.timing             syscall workload vs .init_array baseline :: baseline=143us now=196us ratio=1.3x
+FLAG app09 :: RASPLAB{app09_the_tracer_slot_was_already_taken}
+################ app10-dexcrypt (id.nikko.rasplab.dexcrypt)
+=== app10 DexCrypt | 0 HIT 9 PASS 0 ERR 1 INFO | 1337,3ms
+PASS  svc.maps.anonexec      private anonymous executable mappings :: count=0 bytes=0 (clean baseline=0)
+PASS  svc.task.allow         every thread name against the Android allowlist :: | off-allowlist=0/25
+PASS  svc.mem.sig            in-memory signature scan of unbacked regions :: scanned 329881KiB over 104 anon regions (self-skipped 2), 5 signatures, clean
+PASS  svc.diverge.exist      libc open() vs svc openat() on canary paths :: 4 canary paths agree between libc and the kernel
+PASS  svc.hook.prologue      libc prologues: memory vs on-disk ELF :: checked=6 patched=0 trampoline-shaped=0
+PASS  int.self.seg           own .text segment: memory vs on-disk, byte for byte :: compared=39008B differing=0 (PIC text has no relocations; a clean process diffs to zero)
+PASS  dex.gate               encrypted payload gate :: gate=0x0000000000000000 - key derives correctly, payload will decrypt
+INFO  dex.payload            encrypted payload in assets :: payload.bin 1896B · sha256=eb2c9d07de9b1f0e4b87c55d · tag=a7d27391921cb213
+PASS  dex.unpack             native decrypt of the hidden DEX :: decrypted 1888B, magic='dex\n', handed to InMemoryDexClassLoader
+PASS  dex.loaded             hidden class resolvable in this process :: hidden dex loaded in-memory, class=id.nikko.rasplab.hidden.Vault loader=InMemoryDexClassLoader
+FLAG app10 :: RASPLAB{app10_the_key_was_the_check}  [host token native-ok]
+################ app11-fortress (id.nikko.rasplab.fortress)
+guard[pid=15671] scanned target=15639
+guard[pid=15671] scanned target=15639
+guard[pid=15671] scanned target=15639
+guard[pid=15671] scanned target=15639
+=== app11 Fortress | 0 HIT 17 PASS 0 ERR 2 INFO | 4033,9ms
+PASS  early.init_array       thread set at .init_array (before any Java ran) :: | off-allowlist at library load=0 of 25 | age=66ms - clean at load time; a later attach shows up in the in-process rows
+PASS  svc.maps.anonexec      private anonymous executable mappings :: count=0 bytes=0 (clean baseline=0)
+PASS  svc.maps.memfd         executable memfd / deleted-file mappings :: count=0
+PASS  svc.maps.anonelf       ELF header inside anonymous memory :: scanned 357 anon/memfd regions, no ELF header
+PASS  svc.mem.sig            in-memory signature scan of unbacked regions :: scanned 329881KiB over 104 anon regions (self-skipped 2), 5 signatures, clean
+PASS  svc.task.allow         every thread name against the Android allowlist :: | off-allowlist=0/31
+PASS  svc.self.opcode        our own svc #0 instruction is intact :: fn=0x73d9d43fa8 svc_count=1 first_at_word=7 i0=0xaa1f03e0
+PASS  svc.diverge.exist      libc open() vs svc openat() on canary paths :: 4 canary paths agree between libc and the kernel
+PASS  svc.hook.prologue      libc prologues: memory vs on-disk ELF :: checked=6 patched=0 trampoline-shaped=0
+PASS  int.self.seg           own .text segment: memory vs on-disk, byte for byte :: compared=82144B differing=0 (PIC text has no relocations; a clean process diffs to zero)
+PASS  int.self.got           own GOT slots point into file-backed code :: got slots=11 unbacked=0
+PASS  int.libc.text          libc.so: every export vs on-disk ELF :: exports checked=1379 patched=0 trampoline-shaped=0
+PASS  svc.port.fp            frida-17 HTTP/WebSocket fingerprint on default ports :: 27042-27045 answer nothing HTTP-shaped
+PASS  dbg.guard              self-trace guard holds the tracer slot :: guard pid=15666 TracerPid=15666 (ptrace attach by anyone else returns EPERM)
+PASS  dbg.timing             syscall workload vs .init_array baseline :: baseline=143us now=144us ratio=1.0x
+INFO  guard.verdict          verdict relayed from the :guard process :: guard process is starting (9ms)
+INFO  guard.link             report from the :guard process :: warming up, 9ms since start (scans every 1.2s)
+PASS  dex.unpack             encrypted payload vs the combined gate :: decrypted 1888B after BOTH processes reported clean
+PASS  dex.loaded             hidden class live in this process :: hidden dex loaded in-memory, class=id.nikko.rasplab.hidden.Vault loader=InMemoryDexClassLoader
+guard[pid=15671] scanned target=15639
+guard[pid=15671] scanned target=15639
+=== app11 Fortress | 0 HIT 22 PASS 0 ERR 2 INFO | 2616,4ms
+PASS  early.init_array       thread set at .init_array (before any Java ran) :: | off-allowlist at library load=0 of 25 | age=4032ms - clean at load time; a later attach shows up in the in-process rows
+PASS  svc.maps.anonexec      private anonymous executable mappings :: count=0 bytes=0 (clean baseline=0)
+PASS  svc.maps.memfd         executable memfd / deleted-file mappings :: count=0
+PASS  svc.maps.anonelf       ELF header inside anonymous memory :: scanned 407 anon/memfd regions, no ELF header
+PASS  svc.mem.sig            in-memory signature scan of unbacked regions :: scanned 327908KiB over 127 anon regions (self-skipped 2), 5 signatures, clean
+PASS  svc.task.allow         every thread name against the Android allowlist :: | off-allowlist=0/31
+PASS  svc.self.opcode        our own svc #0 instruction is intact :: fn=0x73d9d43fa8 svc_count=1 first_at_word=7 i0=0xaa1f03e0
+PASS  svc.diverge.exist      libc open() vs svc openat() on canary paths :: 4 canary paths agree between libc and the kernel
+PASS  svc.hook.prologue      libc prologues: memory vs on-disk ELF :: checked=6 patched=0 trampoline-shaped=0
+PASS  int.self.seg           own .text segment: memory vs on-disk, byte for byte :: compared=82144B differing=0 (PIC text has no relocations; a clean process diffs to zero)
+PASS  int.self.got           own GOT slots point into file-backed code :: got slots=11 unbacked=0
+PASS  int.libc.text          libc.so: every export vs on-disk ELF :: exports checked=1379 patched=0 trampoline-shaped=0
+PASS  svc.port.fp            frida-17 HTTP/WebSocket fingerprint on default ports :: 27042-27045 answer nothing HTTP-shaped
+PASS  dbg.guard              self-trace guard holds the tracer slot :: guard pid=15666 TracerPid=15666 (ptrace attach by anyone else returns EPERM)
+PASS  dbg.timing             syscall workload vs .init_array baseline :: baseline=143us now=151us ratio=1.0x
+INFO  guard.verdict          verdict relayed from the :guard process :: guard gate=0x0000000000000000, 5 remote probes, 166ms old
+INFO  guard.link             report from the :guard process :: fresh (166ms), gate=0x0000000000000000
+PASS  guard.reach            guard can read the target's /proc :: pid 15639 = 'id.nikko.rasplab.fortress                                                                        ' maps=readable
+PASS  guard.maps             injected images in the TARGET's address space :: regions=2260 token=0 anonexec=0
+PASS  guard.threads          TARGET thread names against the allowlist :: | off-allowlist=0/32
+PASS  guard.tracer           TARGET TracerPid seen from another process :: TracerPid=15666 expected=15666
+PASS  svc.port.fp            frida-17 HTTP/WebSocket fingerprint on default ports :: 27042-27045 answer nothing HTTP-shaped
+PASS  dex.unpack             encrypted payload vs the combined gate :: decrypted 1888B after BOTH processes reported clean
+PASS  dex.loaded             hidden class live in this process :: hidden dex loaded in-memory, class=id.nikko.rasplab.hidden.Vault loader=InMemoryDexClassLoader
+guard[pid=15671] scanned target=15639
+FLAG app11 :: RASPLAB{app11_two_processes_one_key}  [host token fortress]
+guard[pid=15671] scanned target=15639
+=== app11 Fortress | 0 HIT 22 PASS 0 ERR 2 INFO | 2772,1ms
+PASS  early.init_array       thread set at .init_array (before any Java ran) :: | off-allowlist at library load=0 of 25 | age=6649ms - clean at load time; a later attach shows up in the in-process rows
+PASS  svc.maps.anonexec      private anonymous executable mappings :: count=0 bytes=0 (clean baseline=0)
+PASS  svc.maps.memfd         executable memfd / deleted-file mappings :: count=0
+PASS  svc.maps.anonelf       ELF header inside anonymous memory :: scanned 420 anon/memfd regions, no ELF header
+PASS  svc.mem.sig            in-memory signature scan of unbacked regions :: scanned 330000KiB over 128 anon regions (self-skipped 2), 5 signatures, clean
+PASS  svc.task.allow         every thread name against the Android allowlist :: | off-allowlist=0/32
+PASS  svc.self.opcode        our own svc #0 instruction is intact :: fn=0x73d9d43fa8 svc_count=1 first_at_word=7 i0=0xaa1f03e0
+PASS  svc.diverge.exist      libc open() vs svc openat() on canary paths :: 4 canary paths agree between libc and the kernel
+PASS  svc.hook.prologue      libc prologues: memory vs on-disk ELF :: checked=6 patched=0 trampoline-shaped=0
+PASS  int.self.seg           own .text segment: memory vs on-disk, byte for byte :: compared=82144B differing=0 (PIC text has no relocations; a clean process diffs to zero)
+PASS  int.self.got           own GOT slots point into file-backed code :: got slots=11 unbacked=0
+PASS  int.libc.text          libc.so: every export vs on-disk ELF :: exports checked=1379 patched=0 trampoline-shaped=0
+PASS  svc.port.fp            frida-17 HTTP/WebSocket fingerprint on default ports :: 27042-27045 answer nothing HTTP-shaped
+PASS  dbg.guard              self-trace guard holds the tracer slot :: guard pid=15666 TracerPid=15666 (ptrace attach by anyone else returns EPERM)
+PASS  dbg.timing             syscall workload vs .init_array baseline :: baseline=143us now=160us ratio=1.1x
+INFO  guard.verdict          verdict relayed from the :guard process :: guard gate=0x0000000000000000, 5 remote probes, 354ms old
+INFO  guard.link             report from the :guard process :: fresh (354ms), gate=0x0000000000000000
+PASS  guard.reach            guard can read the target's /proc :: pid 15639 = 'id.nikko.rasplab.fortress                                                                        ' maps=readable
+PASS  guard.maps             injected images in the TARGET's address space :: regions=2273 token=0 anonexec=0
+PASS  guard.threads          TARGET thread names against the allowlist :: | off-allowlist=0/31
+PASS  guard.tracer           TARGET TracerPid seen from another process :: TracerPid=15666 expected=15666
+PASS  svc.port.fp            frida-17 HTTP/WebSocket fingerprint on default ports :: 27042-27045 answer nothing HTTP-shaped
+PASS  dex.unpack             encrypted payload vs the combined gate :: decrypted 1888B after BOTH processes reported clean
+PASS  dex.loaded             hidden class live in this process :: hidden dex loaded in-memory, class=id.nikko.rasplab.hidden.Vault loader=InMemoryDexClassLoader
+guard[pid=15671] scanned target=15639
+guard[pid=15671] scanned target=15639
+=== app11 Fortress | 0 HIT 22 PASS 0 ERR 2 INFO | 2720,9ms
+PASS  early.init_array       thread set at .init_array (before any Java ran) :: | off-allowlist at library load=0 of 25 | age=9421ms - clean at load time; a later attach shows up in the in-process rows
+PASS  svc.maps.anonexec      private anonymous executable mappings :: count=0 bytes=0 (clean baseline=0)
+PASS  svc.maps.memfd         executable memfd / deleted-file mappings :: count=0
+PASS  svc.maps.anonelf       ELF header inside anonymous memory :: scanned 421 anon/memfd regions, no ELF header
+PASS  svc.mem.sig            in-memory signature scan of unbacked regions :: scanned 328976KiB over 127 anon regions (self-skipped 2), 5 signatures, clean
+PASS  svc.task.allow         every thread name against the Android allowlist :: | off-allowlist=0/32
+PASS  svc.self.opcode        our own svc #0 instruction is intact :: fn=0x73d9d43fa8 svc_count=1 first_at_word=7 i0=0xaa1f03e0
+PASS  svc.diverge.exist      libc open() vs svc openat() on canary paths :: 4 canary paths agree between libc and the kernel
+PASS  svc.hook.prologue      libc prologues: memory vs on-disk ELF :: checked=6 patched=0 trampoline-shaped=0
+PASS  int.self.seg           own .text segment: memory vs on-disk, byte for byte :: compared=82144B differing=0 (PIC text has no relocations; a clean process diffs to zero)
+PASS  int.self.got           own GOT slots point into file-backed code :: got slots=11 unbacked=0
+PASS  int.libc.text          libc.so: every export vs on-disk ELF :: exports checked=1379 patched=0 trampoline-shaped=0
+PASS  svc.port.fp            frida-17 HTTP/WebSocket fingerprint on default ports :: 27042-27045 answer nothing HTTP-shaped
+PASS  dbg.guard              self-trace guard holds the tracer slot :: guard pid=15666 TracerPid=15666 (ptrace attach by anyone else returns EPERM)
+PASS  dbg.timing             syscall workload vs .init_array baseline :: baseline=143us now=161us ratio=1.1x
+INFO  guard.verdict          verdict relayed from the :guard process :: guard gate=0x0000000000000000, 5 remote probes, 698ms old
+INFO  guard.link             report from the :guard process :: fresh (698ms), gate=0x0000000000000000
+PASS  guard.reach            guard can read the target's /proc :: pid 15639 = 'id.nikko.rasplab.fortress                                                                        ' maps=readable
+PASS  guard.maps             injected images in the TARGET's address space :: regions=2273 token=0 anonexec=0
+PASS  guard.threads          TARGET thread names against the allowlist :: | off-allowlist=0/32
+PASS  guard.tracer           TARGET TracerPid seen from another process :: TracerPid=15666 expected=15666
+PASS  svc.port.fp            frida-17 HTTP/WebSocket fingerprint on default ports :: 27042-27045 answer nothing HTTP-shaped
+PASS  dex.unpack             encrypted payload vs the combined gate :: decrypted 1888B after BOTH processes reported clean
+PASS  dex.loaded             hidden class live in this process :: hidden dex loaded in-memory, class=id.nikko.rasplab.hidden.Vault loader=InMemoryDexClassLoader
+guard[pid=15671] scanned target=15639
+guard[pid=15671] scanned target=15639

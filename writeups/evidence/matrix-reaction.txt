@@ -1,0 +1,96 @@
+# Reaction apps 12-14 — launched disarmed, then ARMed
+# Pixel 6a / Android 15 (API 35) / KernelSU
+# frida-server IS running on 27042, so svc.port.fp fires in apps 12 and 14
+# 2026-12-02T04:10:02Z
+
+################ app12-tripwire (id.nikko.rasplab.tripwire)
+--- disarmed ---
+=== app12 Tripwire | 1 HIT 6 PASS 0 ERR 7 INFO | 1600,8ms
+PASS  svc.maps.anonexec      private anonymous executable mappings :: count=0 bytes=0 (clean baseline=0)
+PASS  svc.task.allow         every thread name against the Android allowlist :: | off-allowlist=0/25
+PASS  svc.mem.sig            in-memory signature scan of unbacked regions :: scanned 331049KiB over 106 anon regions (self-skipped 2), 5 signatures, clean
+HIT   svc.port.fp            frida-17 HTTP/WebSocket fingerprint on default ports :: port 27042: 101 Switching Protocols on /ws (frida-server confirmed)
+PASS  svc.diverge.exist      libc open() vs svc openat() on canary paths :: 4 canary paths agree between libc and the kernel
+PASS  svc.hook.prologue      libc prologues: memory vs on-disk ELF :: checked=6 patched=0 trampoline-shaped=0
+PASS  int.self.seg           own .text segment: memory vs on-disk, byte for byte :: compared=40832B differing=0 (PIC text has no relocations; a clean process diffs to zero)
+INFO  svc.maps.anonexec      tgkill(self, SIGKILL) via svc :: idle -> tgkill(self, SIGKILL) via svc | 'Process ... has died' only; no tombstone, no backtrace
+INFO  svc.task.allow         exit_group(0) via svc :: idle -> exit_group(0) via svc | clean exit, exit code 0, nothing in logcat, no tombstone
+INFO  svc.mem.sig            abort() via libc :: idle -> abort() via libc | tombstone with a full backtrace through the detector
+INFO  svc.port.fp            brk #0 (SIGTRAP) :: detector fired, but DISARMED -> would fire brk #0 (SIGTRAP) | SIGTRAP, PC lands exactly on the trap - easiest to trace back
+INFO  svc.diverge.exist      null dereference (SIGSEGV) :: idle -> null dereference (SIGSEGV) | SIGSEGV at 0x0, backtrace points straight at the detector
+INFO  svc.hook.prologue      mprotect own .text PROT_NONE (SIGSEGV later) :: idle -> mprotect own .text PROT_NONE (SIGSEGV later) | SIGSEGV in whatever ran next - the detector is not on the stack
+INFO  int.self.seg           stack canary overwrite (__stack_chk_fail) :: idle -> stack canary overwrite (__stack_chk_fail) | __stack_chk_fail in a function that did nothing wrong
+--- arming (pid 21644) ---
+pid before=21644  after=<DEAD>
+INFO  svc.port.fp            brk #0 (SIGTRAP) :: detector fired, but DISARMED -> would fire brk #0 (SIGTRAP) | SIGTRAP, PC lands exactly on the trap - easiest to trace back
+TRIPWIRE ARMED - the next dirty scan kills the process
+REACTION vector=brk #0 (SIGTRAP) trigger=svc.port.fp | forensics: SIGTRAP, PC lands exactly on the trap - easiest to trace back
+FUSE BURNED DOWN vector=mprotect own .text PROT_NONE (SIGSEGV later) | nothing crashes here. SIGSEGV in whatever ran next - the detector is not on the stack
+12-02 11:10:14.054 21644 21668 F libc    : Fatal signal 5 (SIGTRAP), code 1 (TRAP_BRKPT), fault addr 0x73d9d652b0 in tid 21668 (pool-3-thread-1), pid 21644 (asplab.tripwire)
+12-02 11:10:14.358  1371  2286 I ActivityManager: Process id.nikko.rasplab.tripwire (pid 21644) has died: fg  TOP 
+
+################ app13-deadman (id.nikko.rasplab.deadman)
+--- disarmed ---
+=== app13 Deadman | 2 HIT 6 PASS 1 ERR 0 INFO | 1626,8ms
+PASS  svc.maps.anonexec      private anonymous executable mappings :: count=0 bytes=0 (clean baseline=0)
+PASS  svc.task.allow         every thread name against the Android allowlist :: | off-allowlist=0/25
+PASS  svc.mem.sig            in-memory signature scan of unbacked regions :: scanned 329913KiB over 105 anon regions (self-skipped 2), 5 signatures, clean
+HIT   svc.port.fp            frida-17 HTTP/WebSocket fingerprint on default ports :: port 27042: 101 Switching Protocols on /ws (frida-server confirmed)
+PASS  svc.diverge.exist      libc open() vs svc openat() on canary paths :: 4 canary paths agree between libc and the kernel
+PASS  int.self.seg           own .text segment: memory vs on-disk, byte for byte :: compared=42928B differing=0 (PIC text has no relocations; a clean process diffs to zero)
+ERR   dm.contract            heartbeat contract with :reaper :: reaper pid=0 | answer = SHA256(secret | nonce | LE64(gate)); the reaper only accepts the answer for gate=0
+HIT   dm.gate                what the next heartbeat will prove :: gate=0x0000000000000008 latched=0x0000000000000008 - the mac will NOT verify; SIGKILL follows in ~2s
+PASS  dm.beat                heartbeat thread :: beating · 6 answers sent · last proved gate=0x0000000000000000
+=== app13 Deadman | 2 HIT 6 PASS 0 ERR 1 INFO | 1580,2ms
+PASS  svc.maps.anonexec      private anonymous executable mappings :: count=0 bytes=0 (clean baseline=0)
+PASS  svc.task.allow         every thread name against the Android allowlist :: | off-allowlist=0/33
+PASS  svc.mem.sig            in-memory signature scan of unbacked regions :: scanned 330032KiB over 130 anon regions (self-skipped 2), 5 signatures, clean
+HIT   svc.port.fp            frida-17 HTTP/WebSocket fingerprint on default ports :: port 27042: 101 Switching Protocols on /ws (frida-server confirmed)
+PASS  svc.diverge.exist      libc open() vs svc openat() on canary paths :: 4 canary paths agree between libc and the kernel
+PASS  int.self.seg           own .text segment: memory vs on-disk, byte for byte :: compared=42928B differing=0 (PIC text has no relocations; a clean process diffs to zero)
+INFO  dm.contract            heartbeat contract with :reaper :: reaper pid=21769 | answer = SHA256(secret | nonce | LE64(gate)); the reaper only accepts the answer for gate=0
+HIT   dm.gate                what the next heartbeat will prove :: gate=0x0000000000000008 latched=0x0000000000000008 - the mac will NOT verify; SIGKILL follows in ~2s
+PASS  dm.beat                heartbeat thread :: beating · 13 answers sent · last proved gate=0x0000000000000008
+--- arming (pid ) ---
+pid before=  after=<DEAD>
+REACTION vector=kill(main, SIGKILL) from :reaper trigger=gate!=0 target_pid=21736 | forensics: SIGKILL from another pid - uncatchable, unblockable, no handler, nothing in :main to hook
+reaper :: BAD BEAT misses=4/4 (nonce fresh, mac wrong -> gate != 0) echoed=0x2a92240a3476f277 -> SIGKILL SENT | nonce=0xc66e43e4d3e4555f
+REACTION vector=kill(main, SIGKILL) from :reaper trigger=heartbeat-lost target_pid=21736 | forensics: SIGKILL from another pid - uncatchable, unblockable, no handler, nothing in :main to hook
+reaper :: BAD BEAT misses=4/4 (no fresh beat -> frozen, hooked or gone) echoed=0x2a92240a3476f277 -> SIGKILL SENT | nonce=0xb7084297db07d895
+REACTION vector=kill(main, SIGKILL) from :reaper trigger=heartbeat-lost target_pid=21736 | forensics: SIGKILL from another pid - uncatchable, unblockable, no handler, nothing in :main to hook
+reaper :: BAD BEAT misses=4/4 (no fresh beat -> frozen, hooked or gone) echoed=0x2a92240a3476f277 -> SIGKILL SENT | nonce=0x6a746b61e3d9e9d6
+12-02 11:10:25.574  1371  2680 I ActivityManager: Process id.nikko.rasplab.deadman (pid 21736) has died: fg  TOP 
+
+################ app14-slowburn (id.nikko.rasplab.slowburn)
+--- disarmed ---
+INFO  burn.callback          formatter callback (an innocent bystander) :: process uptime 1s, scans served by the formatter callback | slot=0x73d9d75410
+INFO  burn.fuse              fuse state :: DISARMED - detectors fire, nothing is scheduled
+=== app14 SlowBurn | 1 HIT 5 PASS 0 ERR 2 INFO | 1445,2ms
+PASS  svc.maps.anonexec      private anonymous executable mappings :: count=0 bytes=0 (clean baseline=0)
+PASS  svc.task.allow         every thread name against the Android allowlist :: | off-allowlist=0/31
+PASS  svc.mem.sig            in-memory signature scan of unbacked regions :: scanned 328072KiB over 126 anon regions (self-skipped 2), 5 signatures, clean
+HIT   svc.port.fp            frida-17 HTTP/WebSocket fingerprint on default ports :: port 27042: 101 Switching Protocols on /ws (frida-server confirmed)
+PASS  svc.diverge.exist      libc open() vs svc openat() on canary paths :: 4 canary paths agree between libc and the kernel
+PASS  int.self.seg           own .text segment: memory vs on-disk, byte for byte :: compared=40384B differing=0 (PIC text has no relocations; a clean process diffs to zero)
+INFO  burn.callback          formatter callback (an innocent bystander) :: process uptime 3s, scans served by the formatter callback | slot=0x73d9d75410
+INFO  burn.fuse              fuse state :: DISARMED - detectors fire, nothing is scheduled
+=== app14 SlowBurn | 1 HIT 5 PASS 0 ERR 2 INFO | 1437,6ms
+PASS  svc.maps.anonexec      private anonymous executable mappings :: count=0 bytes=0 (clean baseline=0)
+PASS  svc.task.allow         every thread name against the Android allowlist :: | off-allowlist=0/31
+PASS  svc.mem.sig            in-memory signature scan of unbacked regions :: scanned 328068KiB over 126 anon regions (self-skipped 2), 5 signatures, clean
+HIT   svc.port.fp            frida-17 HTTP/WebSocket fingerprint on default ports :: port 27042: 101 Switching Protocols on /ws (frida-server confirmed)
+PASS  svc.diverge.exist      libc open() vs svc openat() on canary paths :: 4 canary paths agree between libc and the kernel
+PASS  int.self.seg           own .text segment: memory vs on-disk, byte for byte :: compared=40384B differing=0 (PIC text has no relocations; a clean process diffs to zero)
+INFO  burn.callback          formatter callback (an innocent bystander) :: process uptime 6s, scans served by the formatter callback | slot=0x73d9d75410
+INFO  burn.fuse              fuse state :: DISARMED - detectors fire, nothing is scheduled
+--- arming (pid 21823) ---
+pid before=21823  after=<DEAD>
+INFO  burn.fuse              fuse state :: DISARMED - detectors fire, nothing is scheduled
+REACTION vector=kill(main, SIGKILL) from :reaper trigger=heartbeat-lost target_pid=21736 | forensics: SIGKILL from another pid - uncatchable, unblockable, no handler, nothing in :main to hook
+reaper :: BAD BEAT misses=4/4 (no fresh beat -> frozen, hooked or gone) echoed=0x2a92240a3476f277 -> SIGKILL SENT | nonce=0x0b47750af4f71621
+INFO  burn.fuse              fuse state :: DISARMED - detectors fire, nothing is scheduled
+REACTION vector=kill(main, SIGKILL) from :reaper trigger=heartbeat-lost target_pid=21736 | forensics: SIGKILL from another pid - uncatchable, unblockable, no handler, nothing in :main to hook
+reaper :: BAD BEAT misses=4/4 (no fresh beat -> frozen, hooked or gone) echoed=0x2a92240a3476f277 -> SIGKILL SENT | nonce=0x012349aacef70328
+12-02 11:11:04.340 21823 21847 F libc    : Fatal signal 7 (SIGBUS), code 1 (BUS_ADRALN), fault addr 0xa5a5a5a5a5a5a5 in tid 21847 (pool-3-thread-1), pid 21823 (asplab.slowburn)
+12-02 11:11:04.682  1371  4438 I ActivityManager: Process id.nikko.rasplab.slowburn (pid 21823) has died: fg  TOP 
+
